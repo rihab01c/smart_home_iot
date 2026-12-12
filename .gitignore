@@ -1,0 +1,5 @@
+.env
+configuration_mqtt/passwordfile
+__pycache__/
+*.pyc
+.DS_Store
