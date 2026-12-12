@@ -4,42 +4,46 @@
 
 | Technologie | Utilisation |
 |---|---|
-| Python | Développer les programmes de simulation des capteurs et des actionneurs. |
-| Paho MQTT | Permettre aux objets IoT de communiquer avec le broker MQTT. |
+| Python | Développer les programmes de simulation des quatre capteurs et des deux actionneurs. |
+| Paho MQTT | Permettre aux équipements IoT de communiquer avec le broker MQTT. |
+| python-dotenv | Charger les variables de configuration depuis le fichier `.env`. |
 
 ## 2. Technologies de communication
 
 | Technologie | Utilisation |
 |---|---|
-| MQTT | Assurer l'échange des données et des commandes entre les composants IoT. |
+| MQTT | Assurer l'échange des données et des commandes entre les équipements et la plateforme. |
 | Mosquitto | Jouer le rôle de broker MQTT pour recevoir et distribuer les messages. |
 
-## 3. Technologie de passerelle Edge
+## 3. Plateforme de traitement et d'automatisation
 
 | Technologie | Utilisation |
 |---|---|
-| Python | Développer la passerelle Edge pour collecter et traiter localement les données des équipements. |
+| Node-RED | Traiter les données reçues, gérer les règles métier et exécuter les scénarios d'automatisation. |
 
-## 4. Plateforme de traitement et d'automatisation
-
-| Technologie | Utilisation |
-|---|---|
-| Node-RED | Traiter les données reçues, gérer les règles métier et les scénarios d'automatisation. |
-
-## 5. Interface utilisateur
+## 4. Interface utilisateur
 
 | Technologie | Utilisation |
 |---|---|
 | Node-RED Dashboard 2.0 | Développer l'interface de supervision et de commande des équipements. |
 
-## 6. Base de données
+## 5. Base de données
 
 | Technologie | Utilisation |
 |---|---|
 | MySQL | Stocker les mesures, les états des équipements, les commandes et les événements. |
 
-## 7. Déploiement
+## 6. Déploiement et conteneurisation
 
 | Technologie | Utilisation |
 |---|---|
-|
+| Docker | Exécuter les services dans des conteneurs isolés. |
+| Docker Compose | Configurer et lancer les services Mosquitto, Node-RED et MySQL. |
+
+## 7. Configuration et sécurité
+
+| Technologie | Utilisation |
+|---|---|
+| Fichier `.env` | Stocker les variables de configuration et les identifiants des services. |
+| `.gitignore` | Exclure les fichiers sensibles et les fichiers temporaires du suivi Git. |
+| Authentification MQTT | Contrôler l'accès au broker Mosquitto. |

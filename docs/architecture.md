@@ -2,51 +2,82 @@
 
 ## 1. Présentation
 
-Le projet Smart Home repose sur une architecture IoT en plusieurs couches. Il permet de simuler les équipements d'une maison intelligente, de collecter leurs données, de traiter les informations et de commander les actionneurs.
+Le projet Smart Home repose sur une architecture IoT composée de plusieurs couches. Il permet de simuler les équipements d'une maison intelligente, de collecter leurs données, de traiter les informations, de commander les actionneurs et de conserver l'historique des activités.
 
 ## 2. Les différentes couches
 
 ### 2.1. Couche objets IoT
 
-Elle comprend les capteurs et les actionneurs virtuels :
+Elle comprend les équipements virtuels simulés avec Python :
 
+**Capteurs :**
 - Capteur de température.
 - Détecteur de mouvement.
-- Capteur de porte.
+- Détecteur de porte.
+- Capteur de luminosité.
+
+**Actionneurs :**
 - Lampe intelligente.
 - Chauffage intelligent.
 
-### 2.2. Couche passerelle Edge
+### 2.2. Couche communication
 
-Elle assure la collecte des données des objets, leur premier traitement local et le relais des commandes.
+Elle repose sur le protocole MQTT et le broker Mosquitto.
 
-### 2.3. Couche communication
+Elle assure :
+- La transmission des mesures des capteurs.
+- La réception des commandes destinées aux actionneurs.
+- La transmission des états des équipements vers Node-RED.
 
-Elle assure l'échange des mesures et des commandes entre les objets, la passerelle et la plateforme.
+### 2.3. Couche traitement et automatisation
 
-### 2.4. Couche plateforme
+Elle est assurée par Node-RED.
 
-Elle assure la validation des messages, le traitement des données et l'exécution des règles d'automatisation.
+Elle permet :
+- La réception et le traitement des messages MQTT.
+- L'exécution des scénarios d'automatisation.
+- La gestion des modes présence et absence.
+- L'enregistrement des mesures, commandes, états et événements dans MySQL.
 
-### 2.5. Couche stockage
+### 2.4. Couche stockage
 
-Elle permet de conserver les mesures, les états des équipements, les commandes et les événements.
+Elle repose sur MySQL et permet de conserver les informations dans quatre tables :
 
-### 2.6. Couche application
+- `mesures_capteurs` : mesures générées par les capteurs.
+- `historique_commandes` : commandes envoyées aux actionneurs.
+- `historique_etats` : états des actionneurs.
+- `historique_evenements` : événements et alertes.
 
-Elle fournit une interface permettant de consulter les informations et de commander les équipements.
+La persistance des données est assurée par un volume Docker.
 
-### 2.7. Couche déploiement
+### 2.5. Couche application
 
-Elle permet de lancer et de relier les différents services à l'aide de Docker Compose.
+Elle est représentée par Node-RED Dashboard 2.0.
+
+Elle permet à l'utilisateur :
+- De consulter les mesures des capteurs.
+- De visualiser les états des actionneurs.
+- De commander la lampe et le chauffage.
+- De consulter les informations de supervision.
+
+### 2.6. Couche déploiement
+
+Elle repose sur Docker Compose, qui permet de lancer et de relier les trois services principaux :
+
+- Mosquitto.
+- Node-RED.
+- MySQL.
+
+Les équipements simulés avec Python sont exécutés séparément dans des terminaux.
 
 ## 3. Flux général des données
 
-1. Les capteurs virtuels génèrent des mesures et des événements.
-2. Les données sont collectées par la passerelle.
-3. Les messages sont transmis à la plateforme à travers le protocole de communication.
-4. La plateforme traite les données et applique les règles métier.
-5. Les informations sont enregistrées dans la base de données.
-6. Le dashboard affiche les informations à l'utilisateur.
-7. Les commandes envoyées par l'utilisateur ou par les automatisations sont transmises aux actionneurs.
-8. Les actionneurs exécutent les commandes et retournent leur état.
+1. Les capteurs virtuels génèrent des mesures.
+2. Les scripts Python publient les messages au format JSON vers le broker Mosquitto via MQTT.
+3. Node-RED reçoit les messages et traite les données.
+4. Les mesures et les événements sont enregistrés dans MySQL.
+5. Le Dashboard affiche les informations à l'utilisateur.
+6. L'utilisateur ou les scénarios d'automatisation déclenchent des commandes.
+7. Les commandes sont publiées via MQTT vers les actionneurs.
+8. Les actionneurs exécutent les commandes et publient leurs nouveaux états.
+9. Node-RED reçoit les états, les affiche sur le Dashboard et les enregistre dans MySQL.
