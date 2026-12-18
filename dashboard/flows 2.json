@@ -1,0 +1,1394 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "d102d4fdede69696",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "107d60bf67704a1c",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "4037add6d62e8fe6",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "4d100af16e486393",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "995427da8baa1203",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "4037add6d62e8fe6",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "4d100af16e486393",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "tabs": [],
+        "untabbedGroups": "tabs",
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c632b6621f5c453d",
+        "type": "ui-group",
+        "name": "capteurs",
+        "page": "995427da8baa1203",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "fc5dfba46786061b",
+        "type": "ui-group",
+        "name": "actionneurs",
+        "page": "995427da8baa1203",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "bdb28ea4e633757d",
+        "type": "MySQLdatabase",
+        "name": "connexion_MySQL",
+        "host": "mysql",
+        "port": "3306",
+        "db": "smart_home",
+        "tz": "",
+        "charset": "UTF8"
+    },
+    {
+        "id": "d0eeb5fd1801939a",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "temp",
+        "topic": "maison/capteurs/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 810,
+        "y": 80,
+        "wires": [
+            [
+                "2cb531a1b5b665db",
+                "9f1a08483bdffbee",
+                "962fe6318ee89bc8"
+            ]
+        ]
+    },
+    {
+        "id": "2cb531a1b5b665db",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 780,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "a6a5839ef2c1ce9e",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "mouvement",
+        "topic": "maison/capteurs/mouvement",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 260,
+        "wires": [
+            [
+                "d76b936c5f428b5b",
+                "c1615122eef45125",
+                "84c6ee21c2c043ad",
+                "22705b1eb548180b"
+            ]
+        ]
+    },
+    {
+        "id": "9a7b5c2b77d4dd0e",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "porte",
+        "topic": "maison/capteurs/porte",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 70,
+        "y": 420,
+        "wires": [
+            [
+                "78bcde0c0e40b72c",
+                "ae2527c6086a199a",
+                "b748973521ae36ad"
+            ]
+        ]
+    },
+    {
+        "id": "fa38f82104c03210",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "luminosite",
+        "topic": "maison/capteurs/luminosite",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 60,
+        "y": 540,
+        "wires": [
+            [
+                "53c0b696b0175092",
+                "cc375650d5f7e72e",
+                "01c563f1b3e4734e"
+            ]
+        ]
+    },
+    {
+        "id": "d76b936c5f428b5b",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "3c9aecbd5fe24d0a",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "53c0b696b0175092",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 4",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 80,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "184ee66167ad0e66",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "cmd lampe",
+        "topic": "maison/actionneurs/lampe",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "107d60bf67704a1c",
+        "x": 1450,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "f96e879da8fe27eb",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "on ",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ON",
+        "payloadType": "str",
+        "x": 1210,
+        "y": 320,
+        "wires": [
+            [
+                "184ee66167ad0e66",
+                "4c1bd9999767405e"
+            ]
+        ]
+    },
+    {
+        "id": "700b335b5e365dee",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "off",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1210,
+        "y": 280,
+        "wires": [
+            [
+                "184ee66167ad0e66",
+                "4c1bd9999767405e"
+            ]
+        ]
+    },
+    {
+        "id": "7e2d92072bcc4f64",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "cmd_chauffage",
+        "topic": "maison/actionneurs/chauffage",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "107d60bf67704a1c",
+        "x": 1340,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "7dcedac82d277075",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "ON",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "On",
+        "payloadType": "str",
+        "x": 1090,
+        "y": 540,
+        "wires": [
+            [
+                "7e2d92072bcc4f64",
+                "64e23702e125921a"
+            ]
+        ]
+    },
+    {
+        "id": "fd783a6b83980d24",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "off",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "off",
+        "payloadType": "str",
+        "x": 1090,
+        "y": 580,
+        "wires": [
+            [
+                "7e2d92072bcc4f64",
+                "64e23702e125921a"
+            ]
+        ]
+    },
+    {
+        "id": "c1615122eef45125",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload.mouvement_detecte",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 470,
+        "y": 280,
+        "wires": [
+            [
+                "2af7b9ff36e1224e"
+            ]
+        ]
+    },
+    {
+        "id": "2af7b9ff36e1224e",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "ON",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 280,
+        "wires": [
+            [
+                "184ee66167ad0e66"
+            ]
+        ]
+    },
+    {
+        "id": "78bcde0c0e40b72c",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Porte ouverte",
+        "property": "payload.porte_ouverte",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "true"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 300,
+        "y": 420,
+        "wires": [
+            [
+                "19249d78457ac013"
+            ]
+        ]
+    },
+    {
+        "id": "8ce422579eff636a",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "Alerte porte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "ALERTE : Porte ouverte en mode absence",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 510,
+        "y": 420,
+        "wires": [
+            [
+                "3c9aecbd5fe24d0a",
+                "d499db0d7e6f9de5"
+            ]
+        ]
+    },
+    {
+        "id": "8a8d52108933072f",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mode Présence",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "PRESENCE",
+        "payloadType": "str",
+        "x": 500,
+        "y": 500,
+        "wires": [
+            [
+                "74a36c29d2ade2e3"
+            ]
+        ]
+    },
+    {
+        "id": "bca2b8efdfd74db8",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mode Absence",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "ABSENCE",
+        "payloadType": "str",
+        "x": 500,
+        "y": 540,
+        "wires": [
+            [
+                "fd9ebebbb47515bd"
+            ]
+        ]
+    },
+    {
+        "id": "74a36c29d2ade2e3",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "Définir mode Présence",
+        "rules": [
+            {
+                "t": "set",
+                "p": "mode_maison",
+                "pt": "flow",
+                "to": "PRESENCE",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 700,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fd9ebebbb47515bd",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "Définir mode Absence",
+        "rules": [
+            {
+                "t": "set",
+                "p": "mode_maison",
+                "pt": "flow",
+                "to": "ABSENCE",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 700,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "19249d78457ac013",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Vérifier mode Absence",
+        "property": "mode_maison",
+        "propertyType": "flow",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "ABSENCE",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 320,
+        "y": 380,
+        "wires": [
+            [
+                "8ce422579eff636a"
+            ]
+        ]
+    },
+    {
+        "id": "3a2dca41cd850676",
+        "type": "ui-text-input",
+        "z": "f6f2187d.f17ca8",
+        "group": "c632b6621f5c453d",
+        "name": "temperature",
+        "label": "temperature",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "topic": "topic",
+        "topicType": "msg",
+        "mode": "text",
+        "tooltip": "",
+        "delay": 300,
+        "passthru": true,
+        "sendOnDelay": false,
+        "sendOnBlur": true,
+        "sendOnEnter": true,
+        "className": "",
+        "clearable": false,
+        "sendOnClear": false,
+        "icon": "",
+        "iconPosition": "left",
+        "iconInnerPosition": "inside",
+        "x": 1690,
+        "y": 780,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9f1a08483bdffbee",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "c632b6621f5c453d",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "name": "Température",
+        "label": "Température",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.temperature",
+        "valueType": "msg",
+        "x": 1010,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "84c6ee21c2c043ad",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "c632b6621f5c453d",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "name": "Mouvement",
+        "label": "Mouvement",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.mouvement_detecte",
+        "valueType": "msg",
+        "x": 310,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "ae2527c6086a199a",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "c632b6621f5c453d",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "Porte",
+        "label": "État de la porte",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.porte_ouverte",
+        "valueType": "msg",
+        "x": 290,
+        "y": 480,
+        "wires": []
+    },
+    {
+        "id": "cc375650d5f7e72e",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "c632b6621f5c453d",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "Luminosité",
+        "label": "Luminosité (lux)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.luminosite",
+        "valueType": "msg",
+        "x": 330,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "0d391baa51d97829",
+        "type": "ui-button",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "name": "commade lampe on ",
+        "label": "lampe on ",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1200,
+        "y": 360,
+        "wires": [
+            [
+                "184ee66167ad0e66",
+                "4c1bd9999767405e"
+            ]
+        ]
+    },
+    {
+        "id": "b53049d5f4f46786",
+        "type": "ui-button",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "name": "commande lampe off",
+        "label": "lampe off",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1200,
+        "y": 400,
+        "wires": [
+            [
+                "184ee66167ad0e66",
+                "4c1bd9999767405e"
+            ]
+        ]
+    },
+    {
+        "id": "eff8975b4683caa1",
+        "type": "ui-button",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "name": "chauffage on",
+        "label": "chauffage on",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "ON",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1070,
+        "y": 460,
+        "wires": [
+            [
+                "7e2d92072bcc4f64"
+            ]
+        ]
+    },
+    {
+        "id": "93da6c004527b9f1",
+        "type": "ui-button",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "name": "chauffage off",
+        "label": "chauffage off ",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "OFF",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 1070,
+        "y": 500,
+        "wires": [
+            [
+                "7e2d92072bcc4f64",
+                "64e23702e125921a"
+            ]
+        ]
+    },
+    {
+        "id": "349ff1627ae60e5f",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "etat lampe",
+        "label": "État de la lampe",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.etat",
+        "valueType": "msg",
+        "x": 930,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "50d14bcd018a6102",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "etat lampte ",
+        "topic": "maison/etats/lampe",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 730,
+        "y": 820,
+        "wires": [
+            [
+                "349ff1627ae60e5f",
+                "dc334caf381ef714"
+            ]
+        ]
+    },
+    {
+        "id": "744a1d2d2647fcb8",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "etat chauffage",
+        "topic": "maison/etats/chauffage",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 870,
+        "y": 1200,
+        "wires": [
+            [
+                "716b25be2ea19d12",
+                "c93fc0bc64a99d6e"
+            ]
+        ]
+    },
+    {
+        "id": "716b25be2ea19d12",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "fc5dfba46786061b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "etat chauffage ",
+        "label": "etat du chauffage",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload.etat",
+        "valueType": "msg",
+        "x": 1100,
+        "y": 1180,
+        "wires": []
+    },
+    {
+        "id": "7423d911c94d879c",
+        "type": "mysql",
+        "z": "f6f2187d.f17ca8",
+        "mydb": "bdb28ea4e633757d",
+        "name": "",
+        "x": 1690,
+        "y": 660,
+        "wires": [
+            [
+                "dce93e6118b66858"
+            ]
+        ]
+    },
+    {
+        "id": "92021753568a1caa",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "props": [
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "SHOW TABLES;",
+        "x": 1700,
+        "y": 620,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "dce93e6118b66858",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1680,
+        "y": 700,
+        "wires": []
+    },
+    {
+        "id": "962fe6318ee89bc8",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "enregistrer temp",
+        "func": "\nconst donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO mesures_capteurs\n    (identifiant, type_capteur, valeur, unite)\n    VALUES (?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    donnees.device_id,\n    \"temperature\",\n    donnees.temperature,\n    donnees.unite\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 40,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "22705b1eb548180b",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer mouvement",
+        "func": "\nconst donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO mesures_capteurs\n    (identifiant, type_capteur, valeur, unite)\n    VALUES (?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    donnees.identifiant,\n    \"mouvement\",\n    donnees.mouvement_detecte ? 1 : 0,\n    \"booleen\"\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 220,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "b748973521ae36ad",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer porte",
+        "func": "\nconst donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO mesures_capteurs\n    (identifiant, type_capteur, valeur, unite)\n    VALUES (?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    donnees.identifiant,\n    \"porte\",\n    donnees.porte_ouverte ? 1 : 0,\n    \"booleen\"\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 340,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "01c563f1b3e4734e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer luminosite",
+        "func": "const donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO mesures_capteurs\n    (identifiant, type_capteur, valeur, unite)\n    VALUES (?, ?, ?, ?)\n`;\n\nmsg.payload = [\n    donnees.identifiant,\n    \"luminosite\",\n    donnees.luminosite,\n    donnees.unite\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 580,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "4c1bd9999767405e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer commande lampe",
+        "func": "const commande = String(msg.payload).toUpperCase();\n\nmsg.topic = `\n    INSERT INTO historique_commandes\n    (identifiant, equipement, commande)\n    VALUES (?, ?, ?)\n`;\n\nmsg.payload = [\n    \"lampe_01\",\n    \"lampe\",\n    commande\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1470,
+        "y": 400,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "64e23702e125921a",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer commande chauffage",
+        "func": "const commande = String(msg.payload).toUpperCase();\n\nmsg.topic = `\n    INSERT INTO historique_commandes\n    (identifiant, equipement, commande)\n    VALUES (?, ?, ?)\n`;\n\nmsg.payload = [\n    \"chauffage_01\",\n    \"chauffage\",\n    commande\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 560,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "dc334caf381ef714",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer état lampe",
+        "func": "\nconst donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO historique_etats\n    (identifiant, equipement, etat)\n    VALUES (?, ?, ?)\n`;\n\nmsg.payload = [\n    \"lampe_01\",\n    \"lampe\",\n    donnees.etat\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 800,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "c93fc0bc64a99d6e",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer état chauffage",
+        "func": "const donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO historique_etats\n    (identifiant, equipement, etat)\n    VALUES (?, ?, ?)\n`;\n\nmsg.payload = [\n    \"chauffage_01\",\n    \"chauffage\",\n    donnees.etat\n];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1110,
+        "y": 1240,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "48d42dbf9761f03e",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "Publier événement porte",
+        "topic": "maison/evenements/porte",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "107d60bf67704a1c",
+        "x": 730,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "d499db0d7e6f9de5",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Préparer événement porte",
+        "func": "\nmsg.payload = {\n    type_evenement: \"alerte_porte\",\n    description: String(msg.payload)\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 420,
+        "wires": [
+            [
+                "48d42dbf9761f03e"
+            ]
+        ]
+    },
+    {
+        "id": "67a4dc9cdeafe5cd",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "evenement porte",
+        "topic": "maison/evenements/porte",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "107d60bf67704a1c",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 1100,
+        "y": 640,
+        "wires": [
+            [
+                "aa873a5ef0fd12b9"
+            ]
+        ]
+    },
+    {
+        "id": "aa873a5ef0fd12b9",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Enregistrer événement porte",
+        "func": "const donnees = msg.payload;\n\nmsg.topic = `\n    INSERT INTO historique_evenements\n    (type_evenement, description)\n    VALUES (?, ?)\n`;\n\nmsg.payload = [\n    donnees.type_evenement,\n    donnees.description\n];\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1340,
+        "y": 640,
+        "wires": [
+            [
+                "7423d911c94d879c"
+            ]
+        ]
+    },
+    {
+        "id": "235e040d09f76f2d",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.39.0",
+            "node-red-node-mysql": "3.0.3"
+        }
+    }
+]
