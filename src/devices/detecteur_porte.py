@@ -1,15 +1,15 @@
-
 import random
 import json
 import time
 import os
+from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 from dotenv import load_dotenv
 
 load_dotenv()
 
-identifiant = "porte_01"
+device_id = "porte_01"
 
 nom_utilisateur_mqtt = os.getenv("MQTT_USERNAME")
 mot_de_passe_mqtt = os.getenv("MQTT_PASSWORD")
@@ -17,7 +17,7 @@ mot_de_passe_mqtt = os.getenv("MQTT_PASSWORD")
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.username_pw_set(nom_utilisateur_mqtt, mot_de_passe_mqtt)
 
-client.connect("localhost", 1883, 60)
+client.connect("mosquitto", 1883, 60)
 client.loop_start()
 
 print("Detecteur de porte connecte au broker MQTT.")
@@ -27,16 +27,14 @@ try:
         porte_ouverte = random.choice([True, False])
 
         message = {
-            "identifiant": identifiant,
+            "device_id": device_id,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "porte_ouverte": porte_ouverte
         }
 
         message_json = json.dumps(message)
 
-        client.publish(
-            "maison/capteurs/porte",
-            message_json
-        )
+        client.publish("maison/capteurs/porte", message_json)
 
         print("Message envoye :", message_json)
 

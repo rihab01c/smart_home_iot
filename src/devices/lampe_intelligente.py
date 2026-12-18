@@ -1,13 +1,13 @@
-
 import json
 import os
+from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 from dotenv import load_dotenv
 
 load_dotenv()
 
-identifiant = "lampe_01"
+device_id = "lampe_01"
 
 nom_utilisateur_mqtt = os.getenv("MQTT_USERNAME")
 mot_de_passe_mqtt = os.getenv("MQTT_PASSWORD")
@@ -29,7 +29,8 @@ def recevoir_commande(client, userdata, message):
         return
 
     reponse = {
-        "identifiant": identifiant,
+        "device_id": device_id,
+        "timestamp": datetime.now(timezone.utc).isoformat(),
         "commande": commande,
         "etat": etat
     }
@@ -51,7 +52,7 @@ client.username_pw_set(
 
 client.on_message = recevoir_commande
 
-client.connect("localhost", 1883, 60)
+client.connect("mosquitto", 1883, 60)
 client.subscribe("maison/actionneurs/lampe")
 
 print("Lampe connectee. En attente des commandes...")

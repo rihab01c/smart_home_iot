@@ -1,15 +1,15 @@
-
 import random
 import json
 import time
 import os
+from datetime import datetime, timezone
 
 import paho.mqtt.client as mqtt
 from dotenv import load_dotenv
 
 load_dotenv()
 
-identifiant = "luminosite_01"
+device_id = "luminosite_01"
 
 nom_utilisateur_mqtt = os.getenv("MQTT_USERNAME")
 mot_de_passe_mqtt = os.getenv("MQTT_PASSWORD")
@@ -17,7 +17,7 @@ mot_de_passe_mqtt = os.getenv("MQTT_PASSWORD")
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.username_pw_set(nom_utilisateur_mqtt, mot_de_passe_mqtt)
 
-client.connect("localhost", 1883, 60)
+client.connect("mosquitto", 1883, 60)
 client.loop_start()
 
 print("Detecteur de luminosite connecte au broker MQTT.")
@@ -27,17 +27,15 @@ try:
         luminosite = random.randint(0, 1000)
 
         message = {
-            "identifiant": identifiant,
+            "device_id": device_id,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "luminosite": luminosite,
             "unite": "lux"
         }
 
         message_json = json.dumps(message)
 
-        client.publish(
-            "maison/capteurs/luminosite",
-            message_json
-        )
+        client.publish("maison/capteurs/luminosite", message_json)
 
         print("Message envoye :", message_json)
 

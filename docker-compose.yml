@@ -17,7 +17,7 @@ services:
     volumes:
       - donnees_node_red:/data
     restart: unless-stopped
-  
+
   mysql:
     image: mysql:8.0
     container_name: base_donnees
@@ -31,7 +31,26 @@ services:
     volumes:
       - donnees_mysql:/var/lib/mysql
     restart: unless-stopped
-  
+
+  devices:
+    build: .
+    container_name: smart_home_devices
+    env_file:
+      - .env
+    depends_on:
+      - mosquitto
+    command:
+      - sh
+      - -c
+      - |
+        python devices/capteur_temp.py &
+        python devices/detecteur_mouvement.py &
+        python devices/detecteur_porte.py &
+        python devices/detecteur_luminosite.py &
+        python devices/lampe_intelligente.py &
+        python devices/chauffage_intelligent.py &
+        wait
+    restart: unless-stopped
 
 volumes:
   donnees_mqtt:
